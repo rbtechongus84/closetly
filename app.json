@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Closetly",
+    "slug": "closetly",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.closetly.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Closetly uses the camera to take photos of your clothes.",
+        "NSPhotoLibraryUsageDescription": "Closetly accesses your photos to add clothes to your closet.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "Closetly",
+      "shortName": "Closetly",
+      "themeColor": "#FBF6EF",
+      "backgroundColor": "#FBF6EF"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-font",
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Closetly uses the camera to take photos of your clothes.",
+          "photosPermission": "Closetly accesses your photos to add clothes to your closet."
+        }
+      ]
+    ],
+    "scheme": "closetly",
+    "backgroundColor": "#FBF6EF",
+    "experiments": {
+      "typedRoutes": false,
+      "baseUrl": "/closetly"
+    }
+  }
+}
