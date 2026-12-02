@@ -1,8 +1,10 @@
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CATEGORIES, colorHex } from '../lib/catalog';
+import { loadImage } from '../lib/imageStore';
 import type { Piece } from '../lib/types';
 import { colors, fonts, radius, shadow, space } from '../lib/theme';
 
@@ -88,11 +90,33 @@ export function Row({ children, gap = space.sm, wrap, stretch }: { children: Rea
   return <View style={{ flexDirection: 'row', gap, flexWrap: wrap ? 'wrap' : 'nowrap', alignItems: stretch ? 'stretch' : 'center' }}>{children}</View>;
 }
 
+/** Resolves a stored photo reference (file, data URL or idb:key) into a displayable URI. */
+function useStoredImage(ref: string | null): string | null {
+  const [uri, setUri] = useState<string | null>(ref && !ref.startsWith('idb:') ? ref : null);
+  useEffect(() => {
+    let alive = true;
+    if (!ref) { setUri(null); return; }
+    loadImage(ref).then((u) => { if (alive) setUri(u); });
+    return () => { alive = false; };
+  }, [ref]);
+  return uri;
+}
+
 /** Photo of a piece, or an elegant color card when there is no photo. */
 export function PieceThumb({ piece, size = 100 }: { piece: Piece; size?: number }) {
   const h = size * 1.25;
+  const uri = useStoredImage(piece.photoUri);
+  if (piece.photoUri && piece.cutout) {
+    return (
+      <View style={[s.swatch, { width: size, height: h, backgroundColor: colors.white }]}>
+        {uri ? <Image source={{ uri }} resizeMode="contain" style={{ width: size * 0.9, height: h * 0.9 }} /> : null}
+      </View>
+    );
+  }
   if (piece.photoUri) {
-    return <Image source={{ uri: piece.photoUri }} style={{ width: size, height: h, borderRadius: radius.md }} />;
+    return uri
+      ? <Image source={{ uri }} style={{ width: size, height: h, borderRadius: radius.md }} />
+      : <View style={[s.swatch, { width: size, height: h, backgroundColor: colors.creamDeep }]} />;
   }
   const hex = colorHex(piece.color);
   return (

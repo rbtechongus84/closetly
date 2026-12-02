@@ -13,6 +13,12 @@ window.addEventListener('error',function(e){show('Error: '+(e.message||(e.target
 window.addEventListener('unhandledrejection',function(e){show('Promise: '+(e.reason&&(e.reason.stack||e.reason.message)||e.reason));});
 setTimeout(function(){var r=document.getElementById('root');if(!r||!r.children.length)show('App did not start after 8s. iOS '+((navigator.userAgent.match(/OS (\\d+_\\d+)/)||[])[1]||'?'));},8000);})();</script>"""
 t = t.replace("<head>", "<head>" + diag, 1)
+icons = ('<link rel="apple-touch-icon" href="/closetly/apple-touch-icon.png">'
+         '<meta name="apple-mobile-web-app-title" content="Closetly">'
+         '<meta name="apple-mobile-web-app-capable" content="yes">'
+         '<meta name="mobile-web-app-capable" content="yes">'
+         '<meta name="theme-color" content="#FBF6EF">')
+t = t.replace("</head>", icons + "</head>", 1)
 open(p, "w").write(t)
 PY
 cp dist/index.html dist/404.html   # lets deep links work on GitHub Pages

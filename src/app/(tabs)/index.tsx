@@ -1,10 +1,12 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, Text, TextInput, View } from 'react-native';
 import { Body, Button, Card, H2, PieceThumb, Row, Screen, s } from '../../components/ui';
 import { isoDate, lookTotal, money, piecePrice } from '../../lib/format';
 import { useStore } from '../../lib/store';
 import { colors, fonts, space } from '../../lib/theme';
+
+const LOGO = require('../../../assets/logo.png');
 
 export default function Home() {
   const { state, actions } = useStore();
@@ -19,9 +21,9 @@ export default function Home() {
   if (!state.userName) {
     return (
       <Screen>
-        <View style={{ marginTop: 60 }}>
+        <View style={{ marginTop: 24 }}>
           <Text style={[s.kicker, { textAlign: 'center' }]}>Welcome to</Text>
-          <Text style={{ fontFamily: fonts.displayBold, fontSize: 52, color: colors.cocoa, textAlign: 'center' }}>Closetly</Text>
+          <Image source={LOGO} accessibilityLabel="Closetly" style={{ width: 300, height: 300, alignSelf: 'center', marginTop: -10 }} />
           <Text style={[s.body, { textAlign: 'center', color: colors.cocoaSoft, marginBottom: 40 }]}>
             Your wardrobe, your outfits and your beauty — all in one place.
           </Text>

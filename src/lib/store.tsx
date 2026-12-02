@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react';
 import { DEMO_PIECES } from './demo';
 import { newId } from './format';
+import { deleteImage } from './imageStore';
 import type { AppState, Look, Piece, Purchase } from './types';
 
 const KEY = 'closetly:v1';
@@ -86,11 +87,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       update((s) => ({ ...s, pieces: [{ ...p, id: newId(), createdAt: new Date().toISOString() }, ...s.pieces] })),
     updatePiece: (p) => update((s) => ({ ...s, pieces: s.pieces.map((x) => (x.id === p.id ? p : x)) })),
     removePiece: (id) =>
-      update((s) => ({
+      update((s) => {
+        void deleteImage(s.pieces.find((x) => x.id === id)?.photoUri ?? null);
+        return {
         ...s,
         pieces: s.pieces.filter((x) => x.id !== id),
         looks: s.looks.map((l) => ({ ...l, pieceIds: l.pieceIds.filter((pid) => pid !== id) })),
-      })),
+        };
+      }),
     saveLook: (l) => {
       const id = newId();
       update((s) => ({ ...s, looks: [{ ...l, id, createdAt: new Date().toISOString() }, ...s.looks] }));

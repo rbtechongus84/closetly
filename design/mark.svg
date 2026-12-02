@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E7C987"/>
+      <stop offset="0.45" stop-color="#C39A4E"/>
+      <stop offset="1" stop-color="#9C7432"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- hook that curls into a C -->
+    <path d="M512 438 L512 382 A78 78 0 1 1 567.2 249.8" stroke-width="30"/>
+    <!-- hanger body -->
+    <path d="M512 438 C 440 482, 320 552, 238 604 Q 210 624, 240 634 L 784 634 Q 814 624, 786 604 C 704 552, 584 482, 512 438 Z" stroke-width="30"/>
+  </g>
+  <!-- heart charm hanging from the bar -->
+  <line x1="512" y1="634" x2="512" y2="690" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M512 772 C 470 742, 452 718, 466 700 C 478 684, 502 688, 512 704 C 522 688, 546 684, 558 700 C 572 718, 554 742, 512 772 Z" fill="#D98A97"/>
+  <!-- sparkle -->
+  <path d="M676 168 C 680 198, 690 208, 720 212 C 690 216, 680 226, 676 256 C 672 226, 662 216, 632 212 C 662 208, 672 198, 676 168 Z" fill="url(#gold)"/>
+  <path d="M744 290 C 746 304, 750 308, 764 310 C 750 312, 746 316, 744 330 C 742 316, 738 312, 724 310 C 738 308, 742 304, 744 290 Z" fill="#D98A97"/>
+</svg>

@@ -51,3 +51,22 @@ export const WEATHERS: Readonly<Record<Weather, { label: string; emoji: string }
 
 export const colorHex = (key: string): string => COLORS[key]?.hex ?? '#DDD';
 export const colorLabel = (key: string): string => COLORS[key]?.label ?? key;
+
+const hexToRgb = (hex: string): [number, number, number] => {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+
+/** Closest palette color key to an RGB value (weighted distance, close to how eyes see it). */
+export function nearestColor([r, g, b]: readonly [number, number, number]): string {
+  let best = 'white';
+  let bestD = Infinity;
+  for (const [key, c] of Object.entries(COLORS)) {
+    if (key === 'gold') continue; // metallic: rarely the main color of clothing
+    const [cr, cg, cb] = hexToRgb(c.hex);
+    const rm = (r + cr) / 2;
+    const d = (2 + rm / 256) * (r - cr) ** 2 + 4 * (g - cg) ** 2 + (2 + (255 - rm) / 256) * (b - cb) ** 2;
+    if (d < bestD) { bestD = d; best = key; }
+  }
+  return best;
+}

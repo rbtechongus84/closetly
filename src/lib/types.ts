@@ -12,6 +12,7 @@ export interface Piece {
   readonly occasions: readonly Occasion[];
   readonly price: number | null; // estimated price in USD; null = use category estimate
   readonly photoUri: string | null;
+  readonly cutout?: boolean; // photo has a transparent background
   readonly createdAt: string;
 }
 

@@ -1,0 +1,22 @@
+<!doctype html><html><body>
+<canvas id="c" width="600" height="800"></canvas><img id="out">
+<script type="module">
+const c = document.getElementById('c'), x = c.getContext('2d');
+// fake photo: textured bed sheet + pink t-shirt
+for (let i = 0; i < 600; i += 6) for (let j = 0; j < 800; j += 6) { x.fillStyle = `hsl(30,20%,${70 + Math.random()*12}%)`; x.fillRect(i, j, 6, 6); }
+x.fillStyle = '#E58FA3'; x.beginPath();
+x.moveTo(200,150); x.lineTo(400,150); x.lineTo(540,260); x.lineTo(480,340); x.lineTo(430,300); x.lineTo(430,650); x.lineTo(170,650); x.lineTo(170,300); x.lineTo(120,340); x.lineTo(60,260); x.closePath(); x.fill();
+x.fillStyle='#d77a90'; x.beginPath(); x.arc(300,150,45,0,Math.PI); x.fill();
+window.result = 'running';
+try {
+  const t0 = performance.now();
+  const lib = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9));
+  const out = await lib.removeBackground(blob, { model: 'isnet_quint8', output: { format: 'image/png' },
+    progress: (k, cur, tot) => { window.prog = k + ' ' + cur + '/' + tot; } });
+  document.getElementById('out').src = URL.createObjectURL(out);
+  const bmp = await createImageBitmap(out); const k = new OffscreenCanvas(bmp.width, bmp.height).getContext('2d'); k.drawImage(bmp,0,0);
+  const corner = k.getImageData(5,5,1,1).data[3], center = k.getImageData(300,450,1,1).data[3];
+  window.result = `ok ${Math.round(performance.now()-t0)}ms size=${out.size} cornerAlpha=${corner} centerAlpha=${center}`;
+} catch (e) { window.result = 'ERR ' + (e.stack || e); }
+</script></body></html>

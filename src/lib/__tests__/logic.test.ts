@@ -1,5 +1,6 @@
 jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 import { nailsFor, hairFor } from '../beauty';
+import { nearestColor } from '../catalog';
 import { DEMO_PIECES } from '../demo';
 import { lookTotal, parsePrice, piecePrice } from '../format';
 import { hydrate, INITIAL_STATE } from '../store';
@@ -76,5 +77,14 @@ describe('hydrate', () => {
   test('falls back to defaults for malformed data', () => {
     expect(hydrate(null)).toEqual(INITIAL_STATE);
     expect(hydrate({ pieces: 'x', monthlyBudget: 'y', userName: 'Ana' })).toEqual({ ...INITIAL_STATE, userName: 'Ana' });
+  });
+});
+
+describe('nearestColor', () => {
+  test('maps photo averages to the closest palette color', () => {
+    expect(nearestColor([63, 111, 168])).toBe('denim');
+    expect(nearestColor([240, 182, 193])).toBe('pink');
+    expect(nearestColor([25, 25, 25])).toBe('black');
+    expect(nearestColor([250, 250, 248])).toBe('white');
   });
 });
